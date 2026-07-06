@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass;
+  }
+
+  body {
+    @apply bg-page text-ink font-body antialiased;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Ticket-stub notch: two semicircle cutouts on the perforated divider */
+.stub-notch-left,
+.stub-notch-right {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  background: theme("colors.page");
+  border-radius: 50%;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+}
+.stub-notch-left {
+  left: -9px;
+}
+.stub-notch-right {
+  right: -9px;
+}
+
+.perforated-line {
+  border-top: 2px dashed #d7dbe4;
+}
+
+.perforated-line-vertical {
+  position: absolute;
+  left: 0;
+  top: 12px;
+  bottom: 12px;
+  border-left: 2px dashed rgba(255, 255, 255, 0.25);
+}
+
+/* Thin decorative barcode flourish on the ticket stub */
+.barcode {
+  background-image: repeating-linear-gradient(
+    90deg,
+    #ffffff55 0px,
+    #ffffff55 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+/* Custom scrollbar for the photo strip in the modal */
+.photo-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+.photo-scroll::-webkit-scrollbar-thumb {
+  background-color: #c9982e66;
+  border-radius: 999px;
+}
+.photo-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
